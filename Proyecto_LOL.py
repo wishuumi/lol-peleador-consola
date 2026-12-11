@@ -2,13 +2,17 @@ import random
 import os
 
 class Campeon:
-    def __init__(self, nombre, vida, critico, evasion, mana,habilidades):
+    def __init__(self, nombre, max_vida, critico, evasion, max_mana, mana_regen, habilidades):
         self.nombre = nombre
-        self.vida = vida
+        self.vida = max_vida
+        self.max_vida = max_vida
         self.critico = critico
         self.evasion = evasion
-        self.mana = mana
+        self.max_mana = max_mana
+        self.mana = max_mana
+        self.mana_regen = mana_regen
         self.habilidades = habilidades
+        
 
     def atacar(self, otro, habilidad):
         crit = False
@@ -31,29 +35,37 @@ class Campeon:
                 print(f"\n{self.nombre} ha fallado su ataque")
         else:
             print(F"\n{self.nombre} no tiene mana! Pierdes el turno")
-           
 
-campeon_1 = Campeon(nombre="Ahri",vida=580, critico = 10, evasion = 25, mana = 450, 
-                    habilidades = {"Auto-ataque": {"costo":0,"danio":53},
-                                   "Orbe del Engaño": {"costo":55,"danio":40},
-                                   "Fuego Zorruno":{"costo":30,"danio":50},
-                                   "Encanto":{"costo":60,"danio":60},
-                                   "Impulso Espiritual":{"costo":100,"danio":120}})
+    def alive(self):
+        return self.vida > 0
+
+    
+    def recuperar_mana(self):
+        self.mana = min(self.max_mana,self.mana_regen+self.mana)
+  
+           
+def iniciar():
+    campeon_1 = Campeon(nombre="Ahri",max_vida=580, critico = 10, evasion = 25, max_mana = 450, mana_regen = 5,
+                        habilidades = {"Auto-ataque": {"costo":0,"danio":53},
+                                       "Orbe del Engaño": {"costo":55,"danio":40},
+                                       "Fuego Zorruno":{"costo":30,"danio":50},
+                                       "Encanto":{"costo":60,"danio":60},
+                                       "Impulso Espiritual":{"costo":100,"danio":120}})
                                    
-campeon_2 = Campeon(nombre = "Syndra", vida = 575, critico = 20, evasion = 6, mana = 480,
-                    habilidades = {"Auto-ataque": {"costo":0,"danio":54},
-                                   "Esfera Oscura": {"costo":40,"danio":70},
-                                   "Fuerza de Voluntad":{"costo":60,"danio":70},
-                                   "Dispersar a los Débiles":{"costo":50,"danio":70},
-                                   "Poder Desatado":{"costo":100,"danio":90}})
-campeon_3 = Campeon(nombre = "Master Yi", vida = 640, critico = 5, evasion = 15, mana = 251,
-                    habilidades = {"Auto-ataque": {"costo":0,"danio":65},
-                                   "Golpe Alfa": {"costo":50,"danio":25},
-                                   "Meditación":{"costo":50 ,"danio":60},
-                                   "Estilo Wuju":{"costo":0,"danio":18},
-                                   "Imparable":{"costo":100,"danio":80}})
-campeones = [campeon_1,campeon_2,campeon_3]
-peleadores=[]
+    campeon_2 = Campeon(nombre = "Syndra", max_vida = 575, critico = 20, evasion = 6, max_mana = 480, mana_regen = 10,
+                        habilidades = {"Auto-ataque": {"costo":0,"danio":54},
+                                       "Esfera Oscura": {"costo":40,"danio":70},
+                                       "Fuerza de Voluntad":{"costo":60,"danio":70},
+                                       "Dispersar a los Débiles":{"costo":50,"danio":70},
+                                       "Poder Desatado":{"costo":100,"danio":90}})
+    campeon_3 = Campeon(nombre = "Master Yi", max_vida = 640, critico = 5, evasion = 15, max_mana = 251, mana_regen = 15,
+                        habilidades = {"Auto-ataque": {"costo":0,"danio":65},
+                                       "Golpe Alfa": {"costo":50,"danio":25},
+                                       "Meditación":{"costo":50 ,"danio":60},
+                                       "Estilo Wuju":{"costo":0,"danio":18},
+                                       "Imparable":{"costo":100,"danio":80}})
+    campeones = [campeon_1,campeon_2,campeon_3]
+    peleadores=[]
 
 # FUNCIONES DE PANTALLA
 def limpiar_pantalla():
@@ -68,9 +80,6 @@ def pausa():
 
 # FUNCIONES DEL JUEGO
 
-
-def alive(pj):
-    return pj.vida > 0
  
 def validar_opcion(entrada, rango):
     try:
@@ -118,27 +127,30 @@ def turno(pj, otro, vs):
         habilidades_list=list(pj.habilidades)
         if opcion is not None:
             pj.atacar(otro,habilidades_list[opcion-1])
+            pj.recuperar_mana()
             break
 
             
 def estadisticas(a,b):
     print("ESTADISTICAS")
-    print(f"{a.nombre} Vida: {max(0,a.vida)} Mana: {max(0,a.mana)}")
-    print(f"{b.nombre} Vida: {max(0,b.vida)} Mana: {max(0,b.mana)}")
+    print(f"{a.nombre} Vida: {max(0,a.vida)} Mana: {a.mana}")
+    print(f"{b.nombre} Vida: {max(0,b.vida)} Mana: {b.mana}")
     print()
 
 def titulo(a,b):
     print(f"{a.nombre} VS {b.nombre}\n")
 
 
+
 # EJECUCION DE CODIGO
+iniciar()
 limpiar_pantalla()
 a,b = versus()
 
-while alive(a) and alive(b):
+while a.alive() and b.alive():
     turno(a,b,(a,b))
     pausa()
-    if not alive(b):
+    if not b.alive():
         titulo(a,b)
         estadisticas(a,b)
         print(f"{b.nombre} esta debil, pero logra dar un ultimo golpe...")
@@ -147,6 +159,7 @@ while alive(a) and alive(b):
         break
     turno(b,a,(a,b))
     pausa()
+
    
 
 if a.vida>0:
