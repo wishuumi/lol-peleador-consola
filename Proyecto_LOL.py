@@ -45,7 +45,7 @@ class Campeon:
   
            
 def iniciar():
-    campeon_1 = Campeon(nombre="Ahri",max_vida=580, critico = 10, evasion = 25, max_mana = 450, mana_regen = 5,
+    campeon_1 = Campeon(nombre="Ahri",max_vida=586, critico = 10, evasion = 25, max_mana = 450, mana_regen = 5,
                         habilidades = {"Auto-ataque": {"costo":0,"danio":53},
                                        "Orbe del Engaño": {"costo":55,"danio":40},
                                        "Fuego Zorruno":{"costo":30,"danio":50},
@@ -65,7 +65,7 @@ def iniciar():
                                        "Estilo Wuju":{"costo":0,"danio":18},
                                        "Imparable":{"costo":100,"danio":80}})
     campeones = [campeon_1,campeon_2,campeon_3]
-    peleadores=[]
+    return campeones
 
 # FUNCIONES DE PANTALLA
 def limpiar_pantalla():
@@ -95,11 +95,12 @@ def validar_opcion(entrada, rango):
         pausa()
         return None
 
-def versus():
+def versus(campeones):
+    peleadores=[]
     for i in range(1,3):
         while True:
             if i == 2:
-                print (f"{peleadores[0].nombre} VS ...\n")
+                print (f"{peleadores[0].nombre:>25} VS ...\n")
             print(f"Elije los campeones que se enfrentaran: (Campeon {i})")
             for j in range(len(campeones)):
                 print(f"{j+1}. {campeones[j].nombre}")
@@ -109,8 +110,6 @@ def versus():
             if opcion is not None:
                 peleadores.append(campeones.pop(opcion-1))
                 break
-
-     
     limpiar_pantalla()
     return peleadores[0], peleadores[1]
            
@@ -121,7 +120,7 @@ def turno(pj, otro, vs):
         estadisticas(*vs)
         print(f"Turno de {pj.nombre}")  
         for index, (key, value) in enumerate(pj.habilidades.items()):
-            print(f"{index+1}. {key} Costo de Mana: {value['costo']}")
+            print(f"{index+1}. {key:<25} Daño: {value['danio']:<4} | Mana: {value['costo']}")
         opcion = input("\nElije que deberia de hacer: ")
         opcion = validar_opcion(opcion,len(pj.habilidades))
         habilidades_list=list(pj.habilidades)
@@ -131,47 +130,64 @@ def turno(pj, otro, vs):
             break
 
             
-def estadisticas(a,b):
+def estadisticas(a,b):  
     print("ESTADISTICAS")
-    print(f"{a.nombre} Vida: {max(0,a.vida)} Mana: {a.mana}")
-    print(f"{b.nombre} Vida: {max(0,b.vida)} Mana: {b.mana}")
+    a_vida = f"Vida: {max(0,a.vida)}/{a.max_vida}"
+    b_vida = f"Vida: {max(0,b.vida)}/{b.max_vida}"
+    print(f"{a.nombre:<9}{a_vida:<15} Mana: {a.mana}/{a.max_mana}")
+    print(f"{b.nombre:<9}{b_vida:<15} Mana: {b.mana}/{b.max_mana}")
     print()
 
 def titulo(a,b):
-    print(f"{a.nombre} VS {b.nombre}\n")
+    print(f"{a.nombre:>25} VS {b.nombre}\n")
 
 
 
 # EJECUCION DE CODIGO
-iniciar()
-limpiar_pantalla()
-a,b = versus()
+reiniciar = True
+while reiniciar:
+    campeones = iniciar()
+    limpiar_pantalla()
+    a,b = versus(campeones)
 
-while a.alive() and b.alive():
-    turno(a,b,(a,b))
-    pausa()
-    if not b.alive():
-        titulo(a,b)
-        estadisticas(a,b)
-        print(f"{b.nombre} esta debil, pero logra dar un ultimo golpe...")
-        b.atacar(a,"Auto-ataque")
+    while a.alive() and b.alive():
+        turno(a,b,(a,b))
         pausa()
-        break
-    turno(b,a,(a,b))
-    pausa()
+        if not b.alive():
+            titulo(a,b)
+            estadisticas(a,b)
+            print(f"{b.nombre} esta debil, pero logra dar un ultimo golpe...")
+            b.atacar(a,"Auto-ataque")
+            pausa()
+            break
+        turno(b,a,(a,b))
+        pausa()
 
    
 
-if a.vida>0:
-    print(f"{b.nombre} ha sido derrotado!\n")
-    print(f"Gana {a.nombre}\n")
+    if a.vida>0:
+        print(f"{b.nombre} ha sido derrotado!\n")
+        print(f"Gana {a.nombre}\n")
 
-elif a.vida<=0 and b.vida<=0:
-    print("Empate. Ambos caen derrotados\n")
+    elif a.vida<=0 and b.vida<=0:
+        print("Empate. Ambos caen derrotados\n")
  
-else:
-    print(f"{a.nombre} ha sido derrotado!\n")
-    print(f"Gana {b.nombre}\n")
-estadisticas(a,b)
+    else:
+        print(f"{a.nombre} ha sido derrotado!\n")
+        print(f"Gana {b.nombre}\n")
+    estadisticas(a,b)
 
-
+    preguntando = True
+    while preguntando:
+        print("Quieres volver a jugar?")
+        print("1. Si")
+        print("2. No")
+        opcion = input("Elije una opcion: [1-2]: ")
+        opcion = validar_opcion(opcion,2)
+        if opcion is not None:
+            match opcion:
+                case 1:
+                    preguntando = False
+                case 2:
+                    preguntando = False
+                    reiniciar = False
