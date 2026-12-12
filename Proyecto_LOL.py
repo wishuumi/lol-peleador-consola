@@ -1,7 +1,10 @@
 import random
 import os
+import json
+import sys
 
 ATAQUE_BASICO = "Auto-ataque"
+
 class Campeon:
     def __init__(self, nombre, max_vida, critico, evasion, max_mana, mana_regen, habilidades):
         self.nombre = nombre
@@ -46,30 +49,34 @@ class Campeon:
   
            
 
-carpeta = os.path.dirname(os.path.abspath(__file__))
-ruta = os.path.join(carpeta, "campeones.txt")
-def iniciar():
-    campeon_1 = Campeon(nombre="Ahri",max_vida=586, critico = 10, evasion = 25, max_mana = 450, mana_regen = 5,
-                        habilidades = {"Auto-ataque": {"costo":0,"danio":53},
-                                       "Orbe del Engaño": {"costo":55,"danio":40},
-                                       "Fuego Zorruno":{"costo":30,"danio":50},
-                                       "Encanto":{"costo":60,"danio":60},
-                                       "Impulso Espiritual":{"costo":100,"danio":120}})
-                                   
-    campeon_2 = Campeon(nombre = "Syndra", max_vida = 575, critico = 20, evasion = 6, max_mana = 480, mana_regen = 10,
-                        habilidades = {"Auto-ataque": {"costo":0,"danio":54},
-                                       "Esfera Oscura": {"costo":40,"danio":70},
-                                       "Fuerza de Voluntad":{"costo":60,"danio":70},
-                                       "Dispersar a los Débiles":{"costo":50,"danio":70},
-                                       "Poder Desatado":{"costo":100,"danio":90}})
-    campeon_3 = Campeon(nombre = "Master Yi", max_vida = 640, critico = 5, evasion = 15, max_mana = 251, mana_regen = 15,
-                        habilidades = {"Auto-ataque": {"costo":0,"danio":65},
-                                       "Golpe Alfa": {"costo":50,"danio":25},
-                                       "Meditación":{"costo":50 ,"danio":60},
-                                       "Estilo Wuju":{"costo":0,"danio":18},
-                                       "Imparable":{"costo":100,"danio":80}})
-    campeones = [campeon_1,campeon_2,campeon_3]
+
+
+def cargar_campeones():
+    carpeta = os.path.dirname(os.path.abspath(__file__))
+    ruta = os.path.join(carpeta, "campeones.json")
+    try:
+        with open(ruta,encoding='utf-8') as file:
+            campeones = json.load(file)
+    except FileNotFoundError:
+        sys.exit("No encuentro campeones.json, ¿está en la carpeta del programa?")
+    except json.JSONDecodeError as error:
+        sys.exit(f"campeones.json tiene un error en la línea {error.lineno}")
+
     return campeones
+
+
+def iniciar():
+    campeones = cargar_campeones()
+    campeones_objeto = []
+    for c in campeones:
+        try:
+             campeones_objeto.append(Campeon(**c))
+        except TypeError as error:
+            sys.exit(f"Faltan parametros con el siguiente campeon: {c.get('nombre','(sin nombre)')}. \n{error}")
+    for c in campeones_objeto:
+        if ATAQUE_BASICO not in c.habilidades:
+           raise ValueError(f"A {c.nombre} le falta el {ATAQUE_BASICO}")
+    return campeones_objeto
 
 # FUNCIONES DE PANTALLA
 def limpiar_pantalla():
@@ -107,7 +114,8 @@ def versus(campeones):
                 print (f"{peleadores[0].nombre:>25} VS ...\n")
             print(f"Elije los campeones que se enfrentaran: (Campeon {i})")
             for j in range(len(campeones)):
-                print(f"{j+1}. {campeones[j].nombre}")
+                numero = f"{j+1}."
+                print(f"{numero:<3} {campeones[j].nombre}")
             opcion = input(f"Elije una opcion [1-{len(campeones)}]: ")
             limpiar_pantalla()
             opcion = validar_opcion(opcion,len(campeones))
@@ -123,11 +131,13 @@ def turno(pj, otro, vs):
         titulo(*vs)
         estadisticas(*vs)
         print(f"Turno de {pj.nombre}")  
+        habilidades_list=list(pj.habilidades)
+        ancho = max(len(c) for c in habilidades_list) + 2
         for index, (key, value) in enumerate(pj.habilidades.items()):
-            print(f"{index+1}. {key:<25} Daño: {value['danio']:<4} | Mana: {value['costo']}")
+            print(f"{index+1}. {key:<{ancho}} Daño: {value['danio']:<4} | Mana: {value['costo']}")
         opcion = input("\nElije que deberia de hacer: ")
         opcion = validar_opcion(opcion,len(pj.habilidades))
-        habilidades_list=list(pj.habilidades)
+        
         if opcion is not None:
             pj.atacar(otro,habilidades_list[opcion-1])
             pj.recuperar_mana()
@@ -140,8 +150,10 @@ def estadisticas(a,b):
     ancho = max(len(a.nombre),len(b.nombre)) +3
     a_vida = f"Vida: {max(0,a.vida)}/{a.max_vida}"
     b_vida = f"Vida: {max(0,b.vida)}/{b.max_vida}"
-    print(f"{a.nombre:<{ancho}}{a_vida:<15} Mana: {a.mana}/{a.max_mana}")
-    print(f"{b.nombre:<{ancho}}{b_vida:<15} Mana: {b.mana}/{b.max_mana}")
+    ancho_v = max(len(a_vida),len(b_vida)) +3
+    
+    print(f"{a.nombre:<{ancho}}{a_vida:<{ancho_v}} Mana: {a.mana}/{a.max_mana}")
+    print(f"{b.nombre:<{ancho}}{b_vida:<{ancho_v}} Mana: {b.mana}/{b.max_mana}")
     print()
 
 def titulo(a,b):
