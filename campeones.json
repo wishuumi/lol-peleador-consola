@@ -4,28 +4,33 @@
     "max_vida": 586,
     "critico": 10,
     "evasion": 20,
-    "max_mana": 450,
+    "max_mana": 100,
     "mana_regen": 8,
     "habilidades": {
       "Auto-ataque": {
         "costo": 0,
-        "danio": 53
+        "danio": 53,
+        "efecto": 1
       },
       "Orbe del Engaño": {
         "costo": 55,
-        "danio": 58
+        "danio": 58,
+        "efecto": 1
       },
       "Fuego Zorruno": {
         "costo": 30,
-        "danio": 48
+        "danio": 48,
+        "efecto": 1
       },
       "Encanto": {
         "costo": 60,
-        "danio": 62
+        "danio": 62,
+        "efecto": 2
       },
       "Impulso Espiritual": {
         "costo": 100,
-        "danio": 115
+        "danio": 115,
+        "efecto": 1
       }
     }
   },
@@ -33,29 +38,34 @@
     "nombre": "Syndra",
     "max_vida": 575,
     "critico": 15,
-    "evasion": 8,
-    "max_mana": 480,
+    "evasion": 100,
+    "max_mana": 100,
     "mana_regen": 10,
     "habilidades": {
       "Auto-ataque": {
         "costo": 0,
-        "danio": 54
+        "danio": 54,
+        "efecto": 1
       },
       "Esfera Oscura": {
         "costo": 40,
-        "danio": 65
+        "danio": 65,
+        "efecto": 1
       },
       "Fuerza de Voluntad": {
         "costo": 60,
-        "danio": 70
+        "danio": 70,
+        "efecto": 1
       },
       "Dispersar a los Débiles": {
         "costo": 50,
-        "danio": 62
+        "danio": 62,
+        "efecto": 2
       },
       "Poder Desatado": {
         "costo": 100,
-        "danio": 110
+        "danio": 110,
+        "efecto": 1
       }
     }
   },
@@ -69,23 +79,28 @@
     "habilidades": {
       "Auto-ataque": {
         "costo": 0,
-        "danio": 65
+        "danio": 65,
+        "efecto": 1
       },
       "Golpe Alfa": {
         "costo": 50,
-        "danio": 55
+        "danio": 55,
+        "efecto": 1
       },
       "Meditación": {
         "costo": 50,
-        "danio": 35
+        "danio": 35,
+        "efecto": 3
       },
       "Estilo Wuju": {
         "costo": 0,
-        "danio": 45
+        "danio": 45,
+        "efecto": 1
       },
       "Imparable": {
         "costo": 100,
-        "danio": 95
+        "danio": 95,
+        "efecto": 1
       }
     }
   },
@@ -99,23 +114,28 @@
     "habilidades": {
       "Auto-ataque": {
         "costo": 0,
-        "danio": 64
+        "danio": 64,
+        "efecto": 1
       },
       "Golpe Decisivo": {
         "costo": 30,
-        "danio": 60
+        "danio": 60,
+        "efecto": 2
       },
       "Coraje": {
         "costo": 35,
-        "danio": 30
+        "danio": 30,
+        "efecto": 3
       },
       "Juicio": {
         "costo": 45,
-        "danio": 68
+        "danio": 68,
+        "efecto": 1
       },
       "Justicia Demaciana": {
         "costo": 100,
-        "danio": 115
+        "danio": 115,
+        "efecto": 1
       }
     }
   },
@@ -129,23 +149,28 @@
     "habilidades": {
       "Auto-ataque": {
         "costo": 0,
-        "danio": 62
+        "danio": 62,
+        "efecto": 1
       },
       "Sierra Infectada": {
         "costo": 35,
-        "danio": 64
+        "danio": 64,
+        "efecto": 1
       },
       "Fuego Cardíaco": {
         "costo": 40,
-        "danio": 50
+        "danio": 50,
+        "efecto": 1
       },
       "Contusión": {
         "costo": 30,
-        "danio": 56
+        "danio": 56,
+        "efecto": 2
       },
       "Sadismo": {
         "costo": 100,
-        "danio": 90
+        "danio": 90,
+        "efecto": 3
       }
     }
   },
@@ -159,23 +184,28 @@
     "habilidades": {
       "Auto-ataque": {
         "costo": 0,
-        "danio": 52
+        "danio": 52,
+        "efecto": 1
       },
       "Hechizo Luminoso": {
         "costo": 50,
-        "danio": 60
+        "danio": 60,
+        "efecto": 2
       },
       "Barrera Prismática": {
         "costo": 55,
-        "danio": 35
+        "danio": 35,
+        "efecto": 3
       },
       "Singularidad Brillante": {
         "costo": 65,
-        "danio": 72
+        "danio": 72,
+        "efecto": 1
       },
       "Chispa Final": {
         "costo": 100,
-        "danio": 120
+        "danio": 120,
+        "efecto": 1
       }
     }
   },
@@ -189,23 +219,28 @@
     "habilidades": {
       "Auto-ataque": {
         "costo": 0,
-        "danio": 60
+        "danio": 60,
+        "efecto": 1
       },
       "¡Cambiazo!": {
         "costo": 25,
-        "danio": 54
+        "danio": 54,
+        "efecto": 1
       },
       "¡Chispas!": {
         "costo": 50,
-        "danio": 68
+        "danio": 68,
+        "efecto": 1
       },
       "¡Mascachapas!": {
         "costo": 55,
-        "danio": 58
+        "danio": 58,
+        "efecto": 2
       },
       "¡Supermegacohete Requetemortal!": {
         "costo": 100,
-        "danio": 118
+        "danio": 118,
+        "efecto": 1
       }
     }
   },
@@ -219,23 +254,28 @@
     "habilidades": {
       "Auto-ataque": {
         "costo": 0,
-        "danio": 62
+        "danio": 62,
+        "efecto": 1
       },
       "Pacificadora de Piltover": {
         "costo": 55,
-        "danio": 70
+        "danio": 70,
+        "efecto": 1
       },
       "Trampa para Yordles": {
         "costo": 30,
-        "danio": 46
+        "danio": 46,
+        "efecto": 2
       },
       "Red de Calibre 90": {
         "costo": 45,
-        "danio": 48
+        "danio": 48,
+        "efecto": 1
       },
       "As en la Manga": {
         "costo": 100,
-        "danio": 112
+        "danio": 112,
+        "efecto": 1
       }
     }
   },
@@ -249,23 +289,28 @@
     "habilidades": {
       "Auto-ataque": {
         "costo": 0,
-        "danio": 58
+        "danio": 58,
+        "efecto": 1
       },
       "Disparo Místico": {
         "costo": 30,
-        "danio": 62
+        "danio": 62,
+        "efecto": 1
       },
       "Flujo de Esencia": {
         "costo": 45,
-        "danio": 56
+        "danio": 56,
+        "efecto": 1
       },
       "Desplazamiento Arcano": {
         "costo": 60,
-        "danio": 50
+        "danio": 50,
+        "efecto": 3
       },
       "Barrera de Energía": {
         "costo": 100,
-        "danio": 110
+        "danio": 110,
+        "efecto": 1
       }
     }
   },
@@ -279,23 +324,28 @@
     "habilidades": {
       "Auto-ataque": {
         "costo": 0,
-        "danio": 63
+        "danio": 63,
+        "efecto": 1
       },
       "Onda Sónica": {
         "costo": 45,
-        "danio": 64
+        "danio": 64,
+        "efecto": 1
       },
       "Salvaguarda": {
         "costo": 40,
-        "danio": 35
+        "danio": 35,
+        "efecto": 3
       },
       "Tempestad": {
         "costo": 50,
-        "danio": 58
+        "danio": 58,
+        "efecto": 1
       },
       "Ira del Dragón": {
         "costo": 100,
-        "danio": 108
+        "danio": 108,
+        "efecto": 2
       }
     }
   },
@@ -309,23 +359,28 @@
     "habilidades": {
       "Auto-ataque": {
         "costo": 0,
-        "danio": 62
+        "danio": 62,
+        "efecto": 1
       },
       "Navaja Shuriken": {
         "costo": 45,
-        "danio": 66
+        "danio": 66,
+        "efecto": 1
       },
       "Sombra Viviente": {
         "costo": 40,
-        "danio": 42
+        "danio": 42,
+        "efecto": 3
       },
       "Cuchillada Sombría": {
         "costo": 45,
-        "danio": 60
+        "danio": 60,
+        "efecto": 1
       },
       "Marca de la Muerte": {
         "costo": 100,
-        "danio": 116
+        "danio": 116,
+        "efecto": 1
       }
     }
   },
@@ -339,23 +394,28 @@
     "habilidades": {
       "Auto-ataque": {
         "costo": 0,
-        "danio": 61
+        "danio": 61,
+        "efecto": 1
       },
       "Tempestad de Acero": {
         "costo": 25,
-        "danio": 60
+        "danio": 60,
+        "efecto": 1
       },
       "Muro de Viento": {
         "costo": 45,
-        "danio": 30
+        "danio": 30,
+        "efecto": 3
       },
       "Hoja Cortante": {
         "costo": 35,
-        "danio": 54
+        "danio": 54,
+        "efecto": 1
       },
       "Último Aliento": {
         "costo": 100,
-        "danio": 112
+        "danio": 112,
+        "efecto": 2
       }
     }
   },
@@ -369,23 +429,28 @@
     "habilidades": {
       "Auto-ataque": {
         "costo": 0,
-        "danio": 66
+        "danio": 66,
+        "efecto": 1
       },
       "Diezmar": {
         "costo": 45,
-        "danio": 68
+        "danio": 68,
+        "efecto": 3
       },
       "Golpe Atroz": {
         "costo": 35,
-        "danio": 58
+        "danio": 58,
+        "efecto": 1
       },
       "Aprehender": {
         "costo": 50,
-        "danio": 40
+        "danio": 40,
+        "efecto": 2
       },
       "Guillotina Noxiana": {
         "costo": 100,
-        "danio": 120
+        "danio": 120,
+        "efecto": 1
       }
     }
   },
@@ -399,23 +464,28 @@
     "habilidades": {
       "Auto-ataque": {
         "costo": 0,
-        "danio": 55
+        "danio": 55,
+        "efecto": 1
       },
       "Escudo del Amanecer": {
         "costo": 40,
-        "danio": 48
+        "danio": 48,
+        "efecto": 2
       },
       "Eclipse": {
         "costo": 50,
-        "danio": 56
+        "danio": 56,
+        "efecto": 3
       },
       "Hoja del Cénit": {
         "costo": 55,
-        "danio": 52
+        "danio": 52,
+        "efecto": 2
       },
       "Llamarada Solar": {
         "costo": 100,
-        "danio": 95
+        "danio": 95,
+        "efecto": 2
       }
     }
   },
@@ -429,23 +499,28 @@
     "habilidades": {
       "Auto-ataque": {
         "costo": 0,
-        "danio": 56
+        "danio": 56,
+        "efecto": 1
       },
       "Sentencia de Muerte": {
         "costo": 55,
-        "danio": 62
+        "danio": 62,
+        "efecto": 2
       },
       "¡Camino Oscuro!": {
         "costo": 50,
-        "danio": 35
+        "danio": 35,
+        "efecto": 3
       },
       "Despellejar": {
         "costo": 60,
-        "danio": 58
+        "danio": 58,
+        "efecto": 1
       },
       "La Caja": {
         "costo": 100,
-        "danio": 102
+        "danio": 102,
+        "efecto": 1
       }
     }
   },
@@ -459,23 +534,28 @@
     "habilidades": {
       "Auto-ataque": {
         "costo": 0,
-        "danio": 49
+        "danio": 49,
+        "efecto": 1
       },
       "Golpe Maligno": {
         "costo": 45,
-        "danio": 68
+        "danio": 68,
+        "efecto": 1
       },
       "Materia Oscura": {
         "costo": 65,
-        "danio": 75
+        "danio": 75,
+        "efecto": 1
       },
       "Horizonte de Sucesos": {
         "costo": 60,
-        "danio": 45
+        "danio": 45,
+        "efecto": 2
       },
       "Estallido Primordial": {
         "costo": 100,
-        "danio": 120
+        "danio": 120,
+        "efecto": 1
       }
     }
   },
@@ -489,23 +569,28 @@
     "habilidades": {
       "Auto-ataque": {
         "costo": 0,
-        "danio": 52
+        "danio": 52,
+        "efecto": 1
       },
       "Hechizo Oscuro": {
         "costo": 55,
-        "danio": 66
+        "danio": 66,
+        "efecto": 2
       },
       "Sombra Atormentada": {
         "costo": 60,
-        "danio": 62
+        "danio": 62,
+        "efecto": 1
       },
       "Escudo Negro": {
         "costo": 50,
-        "danio": 30
+        "danio": 30,
+        "efecto": 3
       },
       "Grilletes del Alma": {
         "costo": 100,
-        "danio": 104
+        "danio": 104,
+        "efecto": 2
       }
     }
   },
@@ -519,23 +604,28 @@
     "habilidades": {
       "Auto-ataque": {
         "costo": 0,
-        "danio": 63
+        "danio": 63,
+        "efecto": 1
       },
       "Rompebóvedas": {
         "costo": 50,
-        "danio": 65
+        "danio": 65,
+        "efecto": 2
       },
       "Abolladura": {
         "costo": 0,
-        "danio": 46
+        "danio": 46,
+        "efecto": 1
       },
       "Fuerza Implacable": {
         "costo": 45,
-        "danio": 56
+        "danio": 56,
+        "efecto": 3
       },
       "Asalto y Lesiones": {
         "costo": 100,
-        "danio": 108
+        "danio": 108,
+        "efecto": 2
       }
     }
   },
@@ -549,23 +639,28 @@
     "habilidades": {
       "Auto-ataque": {
         "costo": 0,
-        "danio": 59
+        "danio": 59,
+        "efecto": 1
       },
       "Golpe de los Cinco Filos": {
         "costo": 45,
-        "danio": 62
+        "danio": 62,
+        "efecto": 1
       },
       "Velo del Crepúsculo": {
         "costo": 35,
-        "danio": 32
+        "danio": 32,
+        "efecto": 3
       },
       "Senda de la Cuchilla": {
         "costo": 40,
-        "danio": 58
+        "danio": 58,
+        "efecto": 1
       },
       "Ejecución Perfecta": {
         "costo": 100,
-        "danio": 115
+        "danio": 115,
+        "efecto": 1
       }
     }
   },
@@ -579,23 +674,28 @@
     "habilidades": {
       "Auto-ataque": {
         "costo": 0,
-        "danio": 60
+        "danio": 60,
+        "efecto": 1
       },
       "Doble Disparo": {
         "costo": 40,
-        "danio": 64
+        "danio": 64,
+        "efecto": 1
       },
       "Alarde": {
         "costo": 35,
-        "danio": 44
+        "danio": 44,
+        "efecto": 3
       },
       "Lluvia de Balas": {
         "costo": 60,
-        "danio": 66
+        "danio": 66,
+        "efecto": 1
       },
       "Balacera": {
         "costo": 100,
-        "danio": 118
+        "danio": 118,
+        "efecto": 1
       }
     }
   }

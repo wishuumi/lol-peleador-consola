@@ -17,28 +17,49 @@ class Campeon:
         self.mana_regen = mana_regen
         self.habilidades = habilidades
         
-
+        ##TODO : Arreglar techo de curacion
     def atacar(self, otro, habilidad):
-        crit = False
-        if random.randint(1,100) <= self.critico:
-            danio = round(self.habilidades[habilidad]["danio"]*1.5)
-            crit = True
-        else:
-            danio = self.habilidades[habilidad]["danio"]
-        if self.mana >= self.habilidades[habilidad]["costo"]:
-            self.mana -= self.habilidades[habilidad]["costo"]
-            if random.randint(1,100) > otro.evasion:
-            
-                otro.vida -= danio
-
-                if not crit: 
-                    print(f"\n{self.nombre} golpea a {otro.nombre} con {habilidad} e hizo {danio} de daño")
-                else:
-                    print(f"\n{self.nombre} golpea a {otro.nombre} con {habilidad} e hizo {danio} de daño. Fue critico!")
+        if self.habilidades[habilidad]["efecto"] in [1,2]:
+            crit = False
+            if random.randint(1,100) <= self.critico:
+                danio = round(self.habilidades[habilidad]["danio"]*1.5)
+                crit = True
             else:
-                print(f"\n{self.nombre} ha fallado su ataque")
+                danio = self.habilidades[habilidad]["danio"]
+            if self.mana >= self.habilidades[habilidad]["costo"]:
+                self.mana -= self.habilidades[habilidad]["costo"]
+                if random.randint(1,100) > otro.evasion:
+            
+                    otro.vida -= danio
+
+                    if not crit: 
+                        print(f"\n{self.nombre} golpea a {otro.nombre} con {habilidad} e hizo {danio} de daño")
+                    else:
+                        print(f"\n{self.nombre} golpea a {otro.nombre} con {habilidad} e hizo {danio} de daño. Fue critico!")
+                else:
+                    print(f"\n{self.nombre} ha fallado su ataque")
+                    return False
+            else:
+                print(F"\n{self.nombre} no tiene mana! Pierdes el turno")
+                return False
+
+            if self.habilidades[habilidad]["efecto"] ==1:
+                return False
+            elif self.habilidades[habilidad]["efecto"] ==2:
+                return True
+
+        elif self.habilidades[habilidad]["efecto"] ==3:
+            if self.mana >= self.habilidades[habilidad]["costo"]:
+                danio = self.habilidades[habilidad]["danio"]
+                self.mana -= self.habilidades[habilidad]["costo"]
+                self.vida += danio
+                print(f"\n{self.nombre} ha sanado con {habilidad} y se cura {danio} de vida")
+            else:
+                print(F"\n{self.nombre} no tiene mana! Pierdes el turno")
+            return False
         else:
-            print(F"\n{self.nombre} no tiene mana! Pierdes el turno")
+            raise ValueError(f"A {self.nombre} tiene un efecto que no es valido")
+
 
     def alive(self):
         return self.vida > 0
@@ -126,30 +147,35 @@ def versus(campeones):
     return peleadores[0], peleadores[1]
            
 
-def turno(pj, otro, vs):
-    while True:
-        titulo(*vs)
-        estadisticas(*vs)
-        print(f"Turno de {pj.nombre}")  
-        habilidades_list=list(pj.habilidades)
-        ancho = max(len(c) for c in habilidades_list) + 2
-        for index, (key, value) in enumerate(pj.habilidades.items()):
-            print(f"{index+1}. {key:<{ancho}} Daño: {value['danio']:<4} | Mana: {value['costo']}")
-        opcion = input("\nElije que deberia de hacer: ")
-        opcion = validar_opcion(opcion,len(pj.habilidades))
+def turno(pj, otro, vs, aturdido=False):
+    if aturdido:
+        print(f"{pj.nombre} esta aturdido y no puede atacar. Pierde turno")
+    else:
+        while True:
+            titulo(*vs)
+            estadisticas(*vs)
+            print(f"Turno de {pj.nombre}")  
+            habilidades_list=list(pj.habilidades)
+            ancho = max(len(c) for c in habilidades_list) + 2
+            for index, (key, value) in enumerate(pj.habilidades.items()):
+                print(f"{index+1}. {key:<{ancho}} Daño: {value['danio']:<4} | Mana: {value['costo']}")
+            opcion = input("\nElije que deberia de hacer: ")
+            opcion = validar_opcion(opcion,len(pj.habilidades))
         
-        if opcion is not None:
-            pj.atacar(otro,habilidades_list[opcion-1])
-            pj.recuperar_mana()
-            break
+            if opcion is not None:
+                aturdido = pj.atacar(otro,habilidades_list[opcion-1])
+                pj.recuperar_mana()
+                return aturdido
+                break
+
 
             
 def estadisticas(a,b): 
     stats= "ESTADISTICAS"
     print(f"{stats:>25}")
     ancho = max(len(a.nombre),len(b.nombre)) +3
-    a_vida = f"Vida: {max(0,a.vida)}/{a.max_vida}"
-    b_vida = f"Vida: {max(0,b.vida)}/{b.max_vida}"
+    a_vida = f"Vida: {min(max(0,a.vida),a.max_vida)}/{a.max_vida}"
+    b_vida = f"Vida: {min(max(0,b.vida),b.max_vida)}/{b.max_vida}"
     ancho_v = max(len(a_vida),len(b_vida)) +3
     
     print(f"{a.nombre:<{ancho}}{a_vida:<{ancho_v}} Mana: {a.mana}/{a.max_mana}")
@@ -167,9 +193,9 @@ while reiniciar:
     campeones = iniciar()
     limpiar_pantalla()
     a,b = versus(campeones)
-
+    aturdido = False
     while a.alive() and b.alive():
-        turno(a,b,(a,b))
+        aturdido = turno(a,b,(a,b),aturdido)
         pausa()
         if not b.alive():
             titulo(a,b)
@@ -178,7 +204,7 @@ while reiniciar:
             b.atacar(a,ATAQUE_BASICO)
             pausa()
             break
-        turno(b,a,(a,b))
+        aturdido = turno(b,a,(a,b), aturdido)
         pausa()
 
    
