@@ -1,0 +1,92 @@
+[
+    {
+        "nombre": "Ahri",
+        "max_vida": 586,
+        "critico": 10,
+        "evasion": 25,
+        "max_mana": 450,
+        "mana_regen": 5,
+        "habilidades": {
+            "Auto-ataque": {
+                "costo": 0,
+                "danio": 53
+            },
+            "Orbe del Enga o": {
+                "costo": 55,
+                "danio": 40
+            },
+            "Fuego Zorruno": {
+                "costo": 30,
+                "danio": 50
+            },
+            "Encanto": {
+                "costo": 60,
+                "danio": 60
+            },
+            "Impulso Espiritual": {
+                "costo": 100,
+                "danio": 120
+            }
+        }
+    },
+    {
+        "nombre": "Syndra",
+        "max_vida": 575,
+        "critico": 20,
+        "evasion": 6,
+        "max_mana": 480,
+        "mana_regen": 10,
+        "habilidades": {
+            "Auto-ataque": {
+                "costo": 0,
+                "danio": 54
+            },
+            "Esfera Oscura": {
+                "costo": 40,
+                "danio": 70
+            },
+            "Fuerza de Voluntad": {
+                "costo": 60,
+                "danio": 70
+            },
+            "Dispersar a los D biles": {
+                "costo": 50,
+                "danio": 70
+            },
+            "Poder Desatado": {
+                "costo": 100,
+                "danio": 90
+            }
+        }
+    },
+    {
+        "nombre": "Master Yi",
+        "max_vida": 640,
+        "critico": 5,
+        "evasion": 15,
+        "max_mana": 251,
+        "mana_regen": 15,
+        "habilidades": {
+            "Auto-ataque": {
+                "costo": 0,
+                "danio": 65
+            },
+            "Golpe Alfa": {
+                "costo": 50,
+                "danio": 25
+            },
+            "Meditaci n": {
+                "costo": 50,
+                "danio": 60
+            },
+            "Estilo Wuju": {
+                "costo": 0,
+                "danio": 18
+            },
+            "Imparable": {
+                "costo": 100,
+                "danio": 80
+            }
+        }
+    }
+]

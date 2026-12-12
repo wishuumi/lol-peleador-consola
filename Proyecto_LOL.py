@@ -1,6 +1,7 @@
 import random
 import os
 
+ATAQUE_BASICO = "Auto-ataque"
 class Campeon:
     def __init__(self, nombre, max_vida, critico, evasion, max_mana, mana_regen, habilidades):
         self.nombre = nombre
@@ -44,6 +45,9 @@ class Campeon:
         self.mana = min(self.max_mana,self.mana_regen+self.mana)
   
            
+
+carpeta = os.path.dirname(os.path.abspath(__file__))
+ruta = os.path.join(carpeta, "campeones.txt")
 def iniciar():
     campeon_1 = Campeon(nombre="Ahri",max_vida=586, critico = 10, evasion = 25, max_mana = 450, mana_regen = 5,
                         habilidades = {"Auto-ataque": {"costo":0,"danio":53},
@@ -130,12 +134,14 @@ def turno(pj, otro, vs):
             break
 
             
-def estadisticas(a,b):  
-    print("ESTADISTICAS")
+def estadisticas(a,b): 
+    stats= "ESTADISTICAS"
+    print(f"{stats:>25}")
+    ancho = max(len(a.nombre),len(b.nombre)) +3
     a_vida = f"Vida: {max(0,a.vida)}/{a.max_vida}"
     b_vida = f"Vida: {max(0,b.vida)}/{b.max_vida}"
-    print(f"{a.nombre:<9}{a_vida:<15} Mana: {a.mana}/{a.max_mana}")
-    print(f"{b.nombre:<9}{b_vida:<15} Mana: {b.mana}/{b.max_mana}")
+    print(f"{a.nombre:<{ancho}}{a_vida:<15} Mana: {a.mana}/{a.max_mana}")
+    print(f"{b.nombre:<{ancho}}{b_vida:<15} Mana: {b.mana}/{b.max_mana}")
     print()
 
 def titulo(a,b):
@@ -157,7 +163,7 @@ while reiniciar:
             titulo(a,b)
             estadisticas(a,b)
             print(f"{b.nombre} esta debil, pero logra dar un ultimo golpe...")
-            b.atacar(a,"Auto-ataque")
+            b.atacar(a,ATAQUE_BASICO)
             pausa()
             break
         turno(b,a,(a,b))
