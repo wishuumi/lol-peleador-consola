@@ -16,8 +16,7 @@ class Campeon:
         self.mana = max_mana
         self.mana_regen = mana_regen
         self.habilidades = habilidades
-        
-        ##TODO : Arreglar techo de curacion
+       
     def atacar(self, otro, habilidad):
         if self.habilidades[habilidad]["efecto"] in [1,2]:
             crit = False
@@ -42,23 +41,18 @@ class Campeon:
             else:
                 print(F"\n{self.nombre} no tiene mana! Pierdes el turno")
                 return False
-
-            if self.habilidades[habilidad]["efecto"] ==1:
-                return False
-            elif self.habilidades[habilidad]["efecto"] ==2:
-                return True
+            return self.habilidades[habilidad]["efecto"] ==2
 
         elif self.habilidades[habilidad]["efecto"] ==3:
             if self.mana >= self.habilidades[habilidad]["costo"]:
                 danio = self.habilidades[habilidad]["danio"]
                 self.mana -= self.habilidades[habilidad]["costo"]
-                self.vida += danio
+                self.vida = min(self.max_vida,self.vida+danio)
                 print(f"\n{self.nombre} ha sanado con {habilidad} y se cura {danio} de vida")
             else:
                 print(F"\n{self.nombre} no tiene mana! Pierdes el turno")
             return False
-        else:
-            raise ValueError(f"A {self.nombre} tiene un efecto que no es valido")
+            
 
 
     def alive(self):
@@ -97,6 +91,13 @@ def iniciar():
     for c in campeones_objeto:
         if ATAQUE_BASICO not in c.habilidades:
            raise ValueError(f"A {c.nombre} le falta el {ATAQUE_BASICO}")
+        for d in c.habilidades:
+            try:
+                if c.habilidades[d]["efecto"] not in [1,2,3]:
+                    raise ValueError(f"La habilidad {d} de {c.nombre} tiene un efecto que no es valido. Por favor corregir")
+            except KeyError:
+                raise KeyError(f"{c.nombre} tiene la habilidad {d} sin efecto incluido. Por favor corregir")
+                
     return campeones_objeto
 
 # FUNCIONES DE PANTALLA
@@ -158,7 +159,12 @@ def turno(pj, otro, vs, aturdido=False):
             habilidades_list=list(pj.habilidades)
             ancho = max(len(c) for c in habilidades_list) + 2
             for index, (key, value) in enumerate(pj.habilidades.items()):
-                print(f"{index+1}. {key:<{ancho}} Daño: {value['danio']:<4} | Mana: {value['costo']}")
+                if value['efecto']==3:
+                    print(f"{index+1}. {key:<{ancho}} Cura: {value['danio']:<4} | Mana: {value['costo']}")
+                elif value['efecto']==2:
+                    print(f"{index+1}. {key:<{ancho}} Daño: {value['danio']:<4} | Mana: {value['costo']:<4} (Aturdimiento)")
+                elif value['efecto']==1:
+                    print(f"{index+1}. {key:<{ancho}} Daño: {value['danio']:<4} | Mana: {value['costo']}")
             opcion = input("\nElije que deberia de hacer: ")
             opcion = validar_opcion(opcion,len(pj.habilidades))
         
@@ -166,7 +172,7 @@ def turno(pj, otro, vs, aturdido=False):
                 aturdido = pj.atacar(otro,habilidades_list[opcion-1])
                 pj.recuperar_mana()
                 return aturdido
-                break
+                
 
 
             
@@ -174,8 +180,8 @@ def estadisticas(a,b):
     stats= "ESTADISTICAS"
     print(f"{stats:>25}")
     ancho = max(len(a.nombre),len(b.nombre)) +3
-    a_vida = f"Vida: {min(max(0,a.vida),a.max_vida)}/{a.max_vida}"
-    b_vida = f"Vida: {min(max(0,b.vida),b.max_vida)}/{b.max_vida}"
+    a_vida = f"Vida: {max(0,a.vida)}/{a.max_vida}"
+    b_vida = f"Vida: {max(0,b.vida)}/{b.max_vida}"
     ancho_v = max(len(a_vida),len(b_vida)) +3
     
     print(f"{a.nombre:<{ancho}}{a_vida:<{ancho_v}} Mana: {a.mana}/{a.max_mana}")
